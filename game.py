@@ -7,7 +7,7 @@ class Player: #player class for storing coordinates
         """
         :param direction: ("up"/"down"/"left"/"right")
         :param amount: any integer value to move the object by
-        :return: object with modified x/y values depending on it's direction and amount to move
+        :return: object with modified x/y values depending on its direction and amount to move
         :Example:
         >>> player = Player(50,50)
         >>> player.move('up', 5)
@@ -16,20 +16,23 @@ class Player: #player class for storing coordinates
         """
         match direction:
             case "up":
-                if self.y - amount > 2 * screen.get_height()/65: # prevents ball from going past the edge
+                if (self.y - amount) > 0: # prevents ball from going past the edge
                     self.y -= amount #moves the player
             case "down":
-                if self.y + amount < screen.get_height()/1.032:
+                if (self.y + amount) < screen.get_height()-50:
                     self.y += amount
             case "left":
-                if self.x - amount > 2 * screen.get_width()/65:
+                if (self.x - amount) > 0:
                     self.x -= amount
             case "right":
-                if self.x + amount < screen.get_width()/1.032:
+                if (self.x + amount) < screen.get_width()-50:
                     self.x += amount
 
+
 pygame.init() #initialises pygame
-screen = pygame.display.set_mode((1200, 800)) #sets the screen to be 900x900px, code should adapt to different resolutions
+window_length, window_height = (pygame.display.get_desktop_sizes()[0])[0], (pygame.display.get_desktop_sizes()[0])[1]
+screen = pygame.display.set_mode((window_length, window_height)) #sets the screen to be 900x900px, code should adapt to different resolutions
+pygame.display.toggle_fullscreen()
 running = True
 Clock = pygame.time.Clock() #creates a time object
 delta_time = 0.1
@@ -64,6 +67,5 @@ while running:
 
     delta_time = Clock.tick(pygame.display.get_current_refresh_rate()) / 10
     #print(f"{player.x=},   {player.y=}") # debugging
-    #print()
 
 pygame.quit()
